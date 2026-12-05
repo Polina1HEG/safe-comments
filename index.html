@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Безопасная доска комментариев</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>Доска комментариев</h1>
+    </div>
+  </header>
+  <main class="container">
+    <section class="form-section">
+      <h2>Новый комментарий</h2>
+      <form id="comment-form" novalidate>
+        <div class="field">
+          <label for="name">Имя</label>
+          <input id="name" name="name" type="text" minlength="2" maxlength="60" placeholder="Как к вам обращаться?"
+            autocomplete="name">
+          <small class="hint">От 2 до 30 символов</small>
+        </div>
+        <div class="field">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" rows="4" maxlength="400"
+            placeholder="Напишите ваш комментарий..."></textarea>
+          <small class="hint">От 1 до 200 символов</small>
+        </div>
+        <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+        <button type="submit">Добавить комментарий</button>
+      </form>
+    </section>
+    <section class="comments-section">
+      <div class="section-heading">
+        <h2>Комментарии</h2>
+        <span id="comment-count" class="count">Всего: 0</span>
+      </div>
+      <div id="comments-list" class="comments-list" aria-live="polite">
+        <p class="empty-state">Пока комментариев нет. Будьте первым!</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
